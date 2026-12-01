@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Perpustakaan Digital - Admin</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="style.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand" href="admin.html">📚 Perpus<span>Web</span> Admin</a>
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item"><a class="nav-link" href="index.html">Lihat Halaman Pengguna</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="container my-4">
+        <!-- KARTU STATISTIK -->
+        <div class="row g-3 mb-4" id="statistik"></div>
+
+        <ul class="nav nav-tabs mb-3">
+            <li class="nav-item"><button class="nav-link active" data-bs-toggle="tab" data-bs-target="#tBuku">Manajemen Buku</button></li>
+            <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#tAnggota">Anggota</button></li>
+            <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#tLaporan">Laporan Pinjam</button></li>
+            <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#tDenda">Denda</button></li>
+        </ul>
+
+        <div class="tab-content">
+            <!-- BUKU -->
+            <div class="tab-pane fade show active" id="tBuku">
+                <form id="formBuku" class="row g-2 mb-3">
+                    <input type="hidden" id="bId">
+                    <div class="col-md-3"><input id="bJudul" class="form-control" placeholder="Judul" required></div>
+                    <div class="col-md-3"><input id="bPenulis" class="form-control" placeholder="Penulis" required></div>
+                    <div class="col-md-2"><input id="bKategori" class="form-control" placeholder="Kategori" required></div>
+                    <div class="col-md-2"><input id="bStok" type="number" min="1" class="form-control" placeholder="Stok" required></div>
+                    <div class="col-md-2 d-grid"><button class="btn btn-primary">Simpan</button></div>
+                </form>
+                <div class="table-responsive"><table class="table table-hover bg-white align-middle">
+                    <thead class="table-dark"><tr><th>Judul</th><th>Penulis</th><th>Kategori</th><th>Stok</th><th>Aksi</th></tr></thead>
+                    <tbody id="tabelBuku"></tbody></table></div>
+            </div>
+
+            <!-- ANGGOTA -->
+            <div class="tab-pane fade" id="tAnggota">
+                <form id="formAnggota" class="row g-2 mb-3">
+                    <input type="hidden" id="aId">
+                    <div class="col-md-4"><input id="aNama" class="form-control" placeholder="Nama lengkap" required></div>
+                    <div class="col-md-3"><input id="aNim" class="form-control" placeholder="NIM / No. Anggota" required></div>
+                    <div class="col-md-3"><input id="aEmail" type="email" class="form-control" placeholder="Email" required></div>
+                    <div class="col-md-2 d-grid"><button class="btn btn-primary">Simpan</button></div>
+                </form>
+                <div class="table-responsive"><table class="table table-hover bg-white align-middle">
+                    <thead class="table-dark"><tr><th>Nama</th><th>NIM</th><th>Email</th><th>Aksi</th></tr></thead>
+                    <tbody id="tabelAnggota"></tbody></table></div>
+            </div>
+
+            <!-- LAPORAN -->
+            <div class="tab-pane fade" id="tLaporan">
+                <select id="filterStatus" class="form-select w-auto mb-3" onchange="renderLaporan()">
+                    <option value="">Semua Status</option><option>Dipinjam</option><option>Terlambat</option><option>Dikembalikan</option>
+                </select>
+                <div class="table-responsive"><table class="table table-hover bg-white align-middle">
+                    <thead class="table-dark"><tr><th>Peminjam</th><th>Buku</th><th>Tgl Pinjam</th><th>Jatuh Tempo</th><th>Tgl Kembali</th><th>Status</th><th>Aksi</th></tr></thead>
+                    <tbody id="tabelLaporan"></tbody></table></div>
+            </div>
+
+            <!-- DENDA -->
+            <div class="tab-pane fade" id="tDenda">
+                <form id="formSetting" class="row g-2 mb-3 align-items-end">
+                    <div class="col-md-4"><label class="form-label">Tarif denda per hari (Rp)</label><input id="sTarif" type="number" min="0" class="form-control" required></div>
+                    <div class="col-md-4"><label class="form-label">Lama pinjam (hari)</label><input id="sLama" type="number" min="1" class="form-control" required></div>
+                    <div class="col-md-2 d-grid"><button class="btn btn-emas">Simpan Aturan</button></div>
+                </form>
+                <div class="table-responsive"><table class="table table-hover bg-white align-middle">
+                    <thead class="table-dark"><tr><th>Peminjam</th><th>Buku</th><th>Hari Telat</th><th>Denda</th><th>Status</th><th>Aksi</th></tr></thead>
+                    <tbody id="tabelDenda"></tbody></table></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="data.js"></script>
+    <script src="admin.js"></script>
+</body>
+</html>

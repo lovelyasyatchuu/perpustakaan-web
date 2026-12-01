@@ -1,0 +1,16 @@
+/* Tema perpustakaan - CSS eksternal (Praktikum 4 & 5) */
+:root { --biru: #1e3a8a; --emas: #f59e0b; }
+body { background: #f4f6fb; }
+.navbar-brand span { color: var(--emas); }
+.hero {
+    background: linear-gradient(135deg, #1e3a8a, #3b82f6);
+    color: #fff;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+.card-stat { border-left: 5px solid var(--emas); border-radius: 8px; }
+.card-stat h3 { color: var(--biru); margin: 0; }
+.table-hover tbody tr:hover { background: #eef2ff; }
+.btn-emas { background: var(--emas); border: none; color: #fff; }
+.btn-emas:hover { background: #d97706; color: #fff; }
+footer { font-size: 0.85rem; }
